@@ -1,15 +1,52 @@
 import sys
 
 from PySide6.QtGui import QAction, QIcon
-from PySide6.QtWidgets import QApplication, QLabel, QMainWindow, QMenu, QSystemTrayIcon
+from PySide6.QtWidgets import (
+    QApplication,
+    QFrame,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QMainWindow,
+    QMenu,
+    QPushButton,
+    QSystemTrayIcon,
+    QVBoxLayout,
+    QWidget,
+)
 
 
 class App(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Wall")
-        self.resize(400, 300)
-        self.setCentralWidget(QLabel("WALL"))
+        self.resize(600, 400)
+
+        self.sidebar = QWidget()
+        self.sidebar.setFixedWidth(170)
+        layout = QVBoxLayout(self.sidebar)
+        layout.addWidget(QPushButton("Store"))
+        layout.addWidget(QPushButton("Library"))
+        layout.addWidget(QPushButton("Favourites"))
+        line = QFrame()
+        line.setFrameShape(QFrame.Shape.HLine)
+        line.setFrameShadow(QFrame.Shadow.Sunken)
+        layout.addWidget(line)
+        layout.addWidget(QPushButton("Settings"))
+
+        self.store_area = QWidget()
+        layout = QVBoxLayout(self.store_area)
+        layout.addWidget(QLabel("Discover"))
+        lineEdit = QLineEdit()
+        lineEdit.setPlaceholderText("Search wallpapers and packs...")
+        layout.addWidget(lineEdit)
+        layout.addStretch()
+
+        central = QWidget()
+        h = QHBoxLayout(central)
+        h.addWidget(self.sidebar)
+        h.addWidget(self.store_area)
+        self.setCentralWidget(central)
 
         menu = QMenu(self)
 

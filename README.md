@@ -17,6 +17,12 @@ todo
 
 ## Installation
 
+### From source (for development)
+
+1. Clone the repository by running `git clone https://github.com/VeryUsual/wall`.
+2. Install all dependencies by running `uv sync`.
+3. Run the application using `uv run app.py`.
+
 ### Linux
 
 1. Download the latest installer for your distro from the [Releases](https://github.com/VeryUsual/wall/releases) page.

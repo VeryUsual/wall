@@ -1,0 +1,15 @@
+{
+    "id": "example-pack2",
+    "name": "Example Pack 2",
+    "version": "3.7.7",
+    "description": "A second example wallpaper pack.",
+    "author": "Example Author 2",
+    "cover_image": "cover.png",
+    "download_url": "https://example.com/pack2.wpck",
+    "wallpapers": [
+        {
+            "id": "example-image",
+            "filename": "example-image.png"
+        }
+    ]
+}

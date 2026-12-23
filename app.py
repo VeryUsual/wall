@@ -1,3 +1,5 @@
+import json
+import os
 import sys
 
 from PySide6.QtGui import QAction, QIcon
@@ -10,11 +12,15 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QMenu,
     QPushButton,
+    QStackedWidget,
     QSystemTrayIcon,
     QVBoxLayout,
     QWidget,
 )
 
+import utils
+
+PACKS_DIR = "packs"
 
 class App(QMainWindow):
     def __init__(self):
@@ -24,79 +30,144 @@ class App(QMainWindow):
 
         self.sidebar = QWidget()
         self.sidebar.setFixedWidth(170)
-        layout = QVBoxLayout(self.sidebar)
-        layout.addWidget(QPushButton("Store"))
-        layout.addWidget(QPushButton("Library"))
-        layout.addWidget(QPushButton("Favourites"))
+
+        sidebar_layout = QVBoxLayout(self.sidebar)
+
+        self.store_btn = QPushButton("Store")
+        self.library_btn = QPushButton("Library")
+        self.favourites_btn = QPushButton("Favourites")
+
+        sidebar_layout.addWidget(self.store_btn)
+        sidebar_layout.addWidget(self.library_btn)
+        sidebar_layout.addWidget(self.favourites_btn)
+
         line = QFrame()
         line.setFrameShape(QFrame.Shape.HLine)
         line.setFrameShadow(QFrame.Shadow.Sunken)
-        layout.addWidget(line)
-        layout.addWidget(QPushButton("Settings"))
+        sidebar_layout.addWidget(line)
 
-        self.store_area = QWidget()
-        layout = QVBoxLayout(self.store_area)
+        self.settings_btn = QPushButton("Settings")
+        sidebar_layout.addWidget(self.settings_btn)
+
+        sidebar_layout.addStretch()
+
+
+        self.tabs = QStackedWidget()
+
+        # STORE PAGE
+        self.store_page = QWidget()
+        layout = QVBoxLayout(self.store_page)
         layout.addWidget(QLabel("Discover"))
         lineEdit = QLineEdit()
         lineEdit.setPlaceholderText("Search wallpapers and packs...")
         layout.addWidget(lineEdit)
         layout.addStretch()
 
+        # LIBRARY PAGE
+        self.library_page = QWidget()
+        layout = QVBoxLayout(self.library_page)
+        library_packs = []
+        for pack in os.listdir(PACKS_DIR):
+            if os.path.isdir(os.path.join(PACKS_DIR, pack)):
+                if os.path.exists(os.path.join(PACKS_DIR, pack, "manifest.json")):
+                    if utils.validate_pack_manifest(os.path.join(PACKS_DIR, pack, "manifest.json")):
+                        with open(os.path.join(PACKS_DIR, pack, "manifest.json"), "r", encoding="utf-8") as f:
+                            manifest = json.load(f)
+
+                        library_packs.append(manifest["name"])
+                    else:
+                        print("error: invalid manifest")
+                else:
+                    print("error: manifest not found in pack")
+            else:
+                print("error: non-directory in packs directory.")
+        layout.addWidget(QLabel(" | ".join(library_packs)))
+        layout.addStretch()
+
+        # FAVOURITES PAGE
+        self.favourites_page = QWidget()
+        layout = QVBoxLayout(self.favourites_page)
+        layout.addWidget(QLabel("FAVOURITES HERE"))
+        layout.addStretch()
+
+        # SETTINGS PAGE
+        self.settings_page = QWidget()
+        layout = QVBoxLayout(self.settings_page)
+        layout.addWidget(QLabel("Settings"))
+        layout.addStretch()
+
+        self.tabs.addWidget(self.store_page)
+        self.tabs.addWidget(self.library_page)
+        self.tabs.addWidget(self.favourites_page)
+        self.tabs.addWidget(self.settings_page)
+
+        self.store_btn.clicked.connect(lambda: self.tabs.setCurrentIndex(0))
+        self.library_btn.clicked.connect(lambda: self.tabs.setCurrentIndex(1))
+        self.favourites_btn.clicked.connect(lambda: self.tabs.setCurrentIndex(2))
+        self.settings_btn.clicked.connect(lambda: self.tabs.setCurrentIndex(3))
+
         central = QWidget()
         h = QHBoxLayout(central)
+
         h.addWidget(self.sidebar)
-        h.addWidget(self.store_area)
+        h.addWidget(self.tabs)
+
         self.setCentralWidget(central)
 
-        menu = QMenu(self)
+        #
+        # SYSTEM TRAY MENU
+        #
+
+        self.tray_menu = QMenu(self)
 
         wall_action = QAction("Wall", self)
         wall_action.setEnabled(False)
-        menu.addAction(wall_action)
+        self.tray_menu.addAction(wall_action)
 
         current_wallpaper_action = QAction("Current: Mountains", self)
         current_wallpaper_action.setEnabled(False)
-        menu.addAction(current_wallpaper_action)
+        self.tray_menu.addAction(current_wallpaper_action)
 
-        menu.addSeparator()
+        self.tray_menu.addSeparator()
 
         next_wallpaper_action = QAction("Next wallpaper", self)
-        menu.addAction(next_wallpaper_action)
+        self.tray_menu.addAction(next_wallpaper_action)
 
         previous_wallpaper_action = QAction("Previous wallpaper", self)
-        menu.addAction(previous_wallpaper_action)
+        self.tray_menu.addAction(previous_wallpaper_action)
 
         pause_resume_rotation_action = QAction("Pause rotation", self)
-        menu.addAction(pause_resume_rotation_action)
+        self.tray_menu.addAction(pause_resume_rotation_action)
 
-        menu.addSeparator()
+        self.tray_menu.addSeparator()
 
         library_action = QAction("Library", self)
         library_action.triggered.connect(self.showNormal)
-        menu.addAction(library_action)
+        self.tray_menu.addAction(library_action)
 
         store_action = QAction("Store", self)
         store_action.triggered.connect(self.showNormal)
-        menu.addAction(store_action)
+        self.tray_menu.addAction(store_action)
 
         settings_action = QAction("Settings", self)
         settings_action.triggered.connect(self.showNormal)
-        menu.addAction(settings_action)
+        self.tray_menu.addAction(settings_action)
 
-        menu.addSeparator()
+        self.tray_menu.addSeparator()
 
         quit_action = QAction("Quit", self)
         quit_action.triggered.connect(QApplication.instance().quit)
-        menu.addAction(quit_action)
+        self.tray_menu.addAction(quit_action)
 
         self.tray = QSystemTrayIcon(self)
         self.tray.setIcon(QIcon("icon.png"))
-        self.tray.setContextMenu(menu)
+        self.tray.setContextMenu(self.tray_menu)
         self.tray.show()
     
     def closeEvent(self, event):
         self.hide()
         event.ignore()
+
 
 app = QApplication(sys.argv)
 app.setQuitOnLastWindowClosed(False)

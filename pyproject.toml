@@ -1,0 +1,9 @@
+[project]
+name = "wall"
+version = "0.1.0"
+description = "Wall - a fast and powerful wallpaper changer."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pyside6>=6.12.1",
+]

@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
     QScrollArea,
     QStackedWidget,
     QSystemTrayIcon,
+    QTabWidget,
     QVBoxLayout,
     QWidget,
 )
@@ -121,10 +122,28 @@ class App(QMainWindow):
         layout.addStretch()
 
         # SETTINGS PAGE
-        self.settings_page = QWidget()
-        layout = QVBoxLayout(self.settings_page)
-        layout.addWidget(QLabel("Settings"))
-        layout.addStretch()
+        self.settings_page = QTabWidget()
+
+        general_settings_section = QWidget()
+        general_settings_section_layout = QVBoxLayout(general_settings_section)
+        general_settings_section_layout.addWidget(QLabel("General Settings"))
+        self.settings_page.addTab(general_settings_section, "General")
+
+        rotation_settings_section = QWidget()
+        rotation_settings_section_layout = QVBoxLayout(rotation_settings_section)
+        rotation_settings_section_layout.addWidget(QLabel("Rotation Settings"))
+        self.settings_page.addTab(rotation_settings_section, "Rotation")
+
+        # General - start on startup, start page (last, store, library), check for updates, language, confirm before exiting
+        # Rotation - enable rotation, rotation interval, rotation mode either shuffle or
+        #    sequentially (also have a setting of what to sequential by, date added, by alphabet, etc), prevent repeats on shuffle,
+        #    wallpapers used (all, favourites, only certain collections), change on startup, rotate only certain times of the day or days of the week,
+        #    automatically rotate after manual wallpaper change
+        # Display - scaling (centre, tile, stretch, fill, fit, span), background colour
+        # Notifications - todo
+        # Storage - todo
+        # Store - todo
+        # Advanced - todo
 
         self.tabs.addWidget(self.store_page)
         self.tabs.addWidget(self.library_page)

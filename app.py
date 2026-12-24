@@ -2,16 +2,19 @@ import json
 import os
 import sys
 
-from PySide6.QtGui import QAction, QIcon
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QAction, QIcon, QPixmap
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
+    QGridLayout,
     QHBoxLayout,
     QLabel,
     QLineEdit,
     QMainWindow,
     QMenu,
     QPushButton,
+    QScrollArea,
     QStackedWidget,
     QSystemTrayIcon,
     QVBoxLayout,
@@ -26,10 +29,10 @@ class App(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Wall")
-        self.resize(600, 400)
+        self.resize(800, 400)
 
         self.sidebar = QWidget()
-        self.sidebar.setFixedWidth(170)
+        self.sidebar.setFixedWidth(100)
 
         sidebar_layout = QVBoxLayout(self.sidebar)
 
@@ -64,9 +67,12 @@ class App(QMainWindow):
         layout.addStretch()
 
         # LIBRARY PAGE
-        self.library_page = QWidget()
-        layout = QVBoxLayout(self.library_page)
+        self.library_page = QScrollArea()
+        self.library_page_content = QWidget()
+        layout = QVBoxLayout(self.library_page_content)
+        grid = QGridLayout()
         library_packs = []
+
         for pack in os.listdir(PACKS_DIR):
             if os.path.isdir(os.path.join(PACKS_DIR, pack)):
                 if os.path.exists(os.path.join(PACKS_DIR, pack, "manifest.json")):
@@ -74,15 +80,39 @@ class App(QMainWindow):
                         with open(os.path.join(PACKS_DIR, pack, "manifest.json"), "r", encoding="utf-8") as f:
                             manifest = json.load(f)
 
-                        library_packs.append(manifest["name"])
+                        manifest["path"] = os.path.join(PACKS_DIR, pack)
+                        library_packs.append(manifest)
                     else:
                         print("error: invalid manifest")
                 else:
                     print("error: manifest not found in pack")
             else:
                 print("error: non-directory in packs directory.")
-        layout.addWidget(QLabel(" | ".join(library_packs)))
+
+        for index, pack in enumerate(library_packs):
+            row = index // 2
+            column = index % 2
+
+            listing_widget = QWidget()
+            listing_widget_layout = QVBoxLayout(listing_widget)
+
+            img_label = QLabel()
+            img_pixmap = QPixmap(os.path.join(pack["path"], pack["cover_image"])).scaledToWidth(250)
+            img_label.setPixmap(img_pixmap)
+            img_label.setScaledContents(True)
+
+            listing_widget_layout.addWidget(img_label)
+            listing_widget_layout.addWidget(QLabel(pack["name"]))
+
+            grid.addWidget(listing_widget, row, column)
+
+        layout.addLayout(grid)
         layout.addStretch()
+
+        self.library_page.setWidgetResizable(True)
+        self.library_page.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOn)
+        self.library_page.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.library_page.setWidget(self.library_page_content)
 
         # FAVOURITES PAGE
         self.favourites_page = QWidget()

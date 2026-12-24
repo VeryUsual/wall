@@ -12,13 +12,13 @@ class TitleBar(QWidget):
         super().__init__(window)
         self.setAttribute(Qt.WA_StyledBackground, True)
         self.setFixedHeight(32)
-        self.setStyleSheet("background: rgba(30, 30, 30, 170);")
+        self.setStyleSheet("background: rgba(30, 30, 30, 200);")
 
         layout = QHBoxLayout(self)
         layout.setContentsMargins(8, 0, 0, 0)
 
         title = QLabel("Wall")
-        title.setStyleSheet("color: white; font-size: 22px;")
+        title.setStyleSheet("color: white; font-size: 22px; padding: 1px;")
         layout.addWidget(title)
         layout.addStretch()
 
@@ -32,7 +32,7 @@ class TitleBar(QWidget):
 
         for button in (self.minimize_btn, self.maximize_btn, self.close_btn):
             button.setFixedSize(30, 26)
-            button.setStyleSheet("QPushButton { border: none; background: rgba(30, 30, 30, 150); color: white; }\nQPushButton:hover {background: rgba(255, 255, 255, 30)}")
+            button.setStyleSheet("QPushButton { border: none; background: rgba(30, 30, 30, 200); color: white; }\nQPushButton:hover {background: rgba(255, 255, 255, 30)}")
             layout.addWidget(button)
     
     def mousePressEvent(self, e):

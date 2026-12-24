@@ -45,6 +45,7 @@ class App(QMainWindow):
         self.settings = settings.load_settings(SETTINGS_PATH)
 
         self.sidebar = QWidget()
+        self.sidebar.setStyleSheet("background-color: rgba(30, 30, 30, 40);")
         self.sidebar.setFixedWidth(100)
 
         sidebar_layout = QVBoxLayout(self.sidebar)
@@ -69,7 +70,7 @@ class App(QMainWindow):
 
 
         self.tabs = QStackedWidget()
-        self.tabs.setStyleSheet("background-color: rgba(30, 30, 30, 60);")
+        self.tabs.setStyleSheet("background-color: rgba(30, 30, 30, 80);")
 
         # STORE PAGE
         self.store_page = QWidget()
@@ -190,7 +191,7 @@ class App(QMainWindow):
         v.setSpacing(0)
 
         central = QWidget()
-        central.setStyleSheet("background-color: rgba(30, 30, 30, 220);")
+        central.setStyleSheet("background-color: rgba(30, 30, 30, 200);")
         h = QHBoxLayout(central)
 
         h.addWidget(self.sidebar)

@@ -1,0 +1,32 @@
+{
+    "last_updated": "2026-12-24T15:45Z",
+
+    "categories": [
+        {
+            "id": "nature",
+            "name": "Nature",
+            "description": "Nature, trees, moutnains etc"
+        }
+    ],
+
+    "packs": [
+        {
+            "id": "trees-trees-trees",
+            "name": "Trees Trees Trees",
+            "description": "literally just lots of trees and tree images and trees and trees",
+            "short_description": "trees",
+            "author": "Example Author",
+            "categories": [ "nature" ],
+            "cover_img": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/cover.jpg",
+            "version": "1.0.0",
+            "download": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/store/example-pack.wpck",
+            "license": "CC BY-SA",
+            "wallpapers": [
+                {
+                    "id": "example-image",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                }
+            ]
+        }
+    ]
+}

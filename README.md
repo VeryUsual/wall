@@ -1,3 +1,7 @@
+# In development - not fully functional yet.
+# In development - not fully functional yet.
+# In development - not fully functional yet.
+
 # Wall
 
 A fast, modern, lightweight wallpaper changer and manager.

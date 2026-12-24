@@ -1,0 +1,73 @@
+{
+    "General": [
+        {
+            "key": "start_on_startup",
+            "label": "Start on computer startup?",
+            "type": "checkbox",
+            "default": true
+        },
+        {
+            "key": "start_page",
+            "label": "Start page",
+            "type": "todo",
+            "default": "store"
+        },
+        {
+            "key": "check_updates",
+            "label": "Check for updates?",
+            "type": "checkbox",
+            "default": true
+        },
+        {
+            "key": "language",
+            "label": "Language",
+            "type": "todo",
+            "default": "en"
+        },
+        {
+            "key": "confirm_exit",
+            "label": "Confirm on app exit",
+            "type": "checkbox",
+            "default": true
+        }
+    ],
+    "Rotation": [
+        {
+            "key": "rotation_enabled",
+            "label": "Rotation enabled",
+            "type": "checkbox",
+            "default": true
+        },
+        {}
+    ]
+}
+
+TODO:
+
+"rotation": {
+    "interval": 30,
+    "mode": "shuffle",
+    "sequential_by": "date_added",
+    "prevent_repeats": True,
+    "source": "all",
+    "source_collections": [],
+    "change_on_startup": True,
+    "rotation_after_manual_change": False
+},
+"display": {
+    "scaling": "fill",
+    "bg_colour": "#000000"
+},
+"notifications": {
+    "enabled": True,
+    "wallpaper_change": True,
+    "download_success": True,
+    "download_fail": True,
+    "pack_updates": True
+},
+"store": {
+    "auto_check_updates": True
+},
+"advanced": {
+    "logging": False
+}

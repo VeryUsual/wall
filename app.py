@@ -1,11 +1,15 @@
 import json
 import os
 import sys
+from pathlib import Path
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QStandardPaths, Qt
 from PySide6.QtGui import QAction, QIcon, QPixmap
 from PySide6.QtWidgets import (
     QApplication,
+    QCheckBox,
+    QComboBox,
+    QFormLayout,
     QFrame,
     QGridLayout,
     QHBoxLayout,
@@ -22,15 +26,20 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+import settings
 import utils
 
 PACKS_DIR = "packs"
+CONFIG_DIRECTORY = None
+SETTINGS_PATH = None
 
 class App(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Wall")
         self.resize(800, 400)
+
+        self.settings = settings.load_settings(SETTINGS_PATH)
 
         self.sidebar = QWidget()
         self.sidebar.setFixedWidth(100)
@@ -126,7 +135,10 @@ class App(QMainWindow):
 
         general_settings_section = QWidget()
         general_settings_section_layout = QVBoxLayout(general_settings_section)
-        general_settings_section_layout.addWidget(QLabel("General Settings"))
+
+        general_settings_section_layout.addWidget(QCheckBox("Start on computer startup?"))
+
+        general_settings_section_layout.addStretch()
         self.settings_page.addTab(general_settings_section, "General")
 
         rotation_settings_section = QWidget()
@@ -134,16 +146,38 @@ class App(QMainWindow):
         rotation_settings_section_layout.addWidget(QLabel("Rotation Settings"))
         self.settings_page.addTab(rotation_settings_section, "Rotation")
 
-        # General - start on startup, start page (last, store, library), check for updates, language, confirm before exiting
-        # Rotation - enable rotation, rotation interval, rotation mode either shuffle or
-        #    sequentially (also have a setting of what to sequential by, date added, by alphabet, etc), prevent repeats on shuffle,
-        #    wallpapers used (all, favourites, only certain collections), change on startup, rotate only certain times of the day or days of the week,
-        #    automatically rotate after manual wallpaper change
-        # Display - scaling (centre, tile, stretch, fill, fit, span), background colour
-        # Notifications - todo
-        # Storage - todo
-        # Store - todo
-        # Advanced - todo
+        with open("settings_page.json") as f:
+            settings_page_structure = json.load(f)
+        
+        for tab, settings_values in settings_page_structure.items():
+            section = QWidget()
+            section_layout = QFormLayout(section)
+
+            for setting in settings_values:
+                widget = None
+
+                if setting["type"] == "checkbox":
+                    widget = QCheckBox(setting["label"])
+                    widget.setChecked(self.settings[setting["key"]])
+
+                    widget.toggled.connect(
+                        lambda value, key=setting["key"]:
+                            self.update_setting(key, value)
+                    )
+                
+                elif setting["type"] == "combo":
+                    widget = QComboBox()
+
+                    for option in setting["options"]:
+                        widget.addItem(
+                            option["label"],
+                            option["value"]
+                        )
+                
+                if widget == None:
+                    print(setting["type"] + " not supported")
+                
+                section_layout.addWidget(widget)
 
         self.tabs.addWidget(self.store_page)
         self.tabs.addWidget(self.library_page)
@@ -216,10 +250,26 @@ class App(QMainWindow):
     def closeEvent(self, event):
         self.hide()
         event.ignore()
+    
+    def update_setting(self, tab, key, value):
+        self.settings[tab][key] = value
+        settings.save_settings(self.settings)
 
 
 app = QApplication(sys.argv)
+app.setOrganizationName("The Wall Developers")
+app.setApplicationName("Wall")
 app.setQuitOnLastWindowClosed(False)
+
+CONFIG_DIRECTORY = Path(
+    QStandardPaths.writableLocation(
+        QStandardPaths.StandardLocation.AppConfigLocation
+    )
+)
+
+CONFIG_DIRECTORY.mkdir(parents=True, exist_ok=True)
+SETTINGS_PATH = CONFIG_DIRECTORY / "settings.json"
+
 window = App()
 window.show()
 sys.exit(app.exec())

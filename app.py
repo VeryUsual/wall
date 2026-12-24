@@ -164,11 +164,21 @@ class App(QMainWindow):
                     widget = QComboBox()
 
                     for option in setting["options"]:
+                        if type(option) == int:
+                            option = str(option)
+
                         widget.addItem(
                             option.replace("_", "").capitalize(),
                             option
                         )
-                    
+
+                    widget.setCurrentText(str(self.settings[tab][setting["key"]]))
+
+                    section_layout.addRow(setting["label"], widget)
+                
+                elif setting["type"] == "line_edit":
+                    widget = QLineEdit(self.settings[tab][setting["key"]])
+
                     section_layout.addRow(setting["label"], widget)
                 
                 if widget == None:

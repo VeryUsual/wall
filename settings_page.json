@@ -9,7 +9,12 @@
         {
             "key": "start_page",
             "label": "Start page",
-            "type": "todo",
+            "type": "combo",
+            "options": [
+                "last",
+                "store",
+                "library"
+            ],
             "default": "store"
         },
         {
@@ -21,8 +26,14 @@
         {
             "key": "language",
             "label": "Language",
-            "type": "todo",
-            "default": "en"
+            "type": "combo",
+            "options": [
+                "english",
+                "francais",
+                "polski",
+                "esperanto"
+            ],
+            "default": "english"
         },
         {
             "key": "confirm_exit",
@@ -41,7 +52,13 @@
         {
             "key": "rotation_interval",
             "label": "Interval",
-            "type": "todo",
+            "type": "combo",
+            "options": [
+                30,
+                60,
+                90,
+                120
+            ],
             "default": 30
         },
         {
@@ -100,7 +117,7 @@
         {
             "key": "bg_colour",
             "label": "Background colour",
-            "type": "todo",
+            "type": "line_edit",
             "default": "#000000"
         }
     ],

@@ -27,8 +27,8 @@ from PySide6.QtWidgets import (
 )
 
 import settings
-from title_bar import TitleBar
 import utils
+from title_bar import TitleBar
 
 PACKS_DIR = "packs"
 CONFIG_DIRECTORY = None
@@ -150,6 +150,7 @@ class App(QMainWindow):
 
                 if setting["type"] == "checkbox":
                     widget = QCheckBox(setting["label"])
+                    widget.setStyleSheet("color: white;")
                     widget.setChecked(self.settings[tab][setting["key"]])
 
                     widget.toggled.connect(

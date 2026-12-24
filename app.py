@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 import settings
+from title_bar import TitleBar
 import utils
 
 PACKS_DIR = "packs"
@@ -38,6 +39,8 @@ class App(QMainWindow):
         super().__init__()
         self.setWindowTitle("Wall")
         self.resize(800, 400)
+        self.setWindowFlags(self.windowFlags() | Qt.FramelessWindowHint)
+        self.setAttribute(Qt.WA_TranslucentBackground)
 
         self.settings = settings.load_settings(SETTINGS_PATH)
 
@@ -66,6 +69,7 @@ class App(QMainWindow):
 
 
         self.tabs = QStackedWidget()
+        self.tabs.setStyleSheet("background-color: rgba(30, 30, 30, 60);")
 
         # STORE PAGE
         self.store_page = QWidget()
@@ -151,6 +155,8 @@ class App(QMainWindow):
                         lambda value, tab=tab, key=setting["key"]:
                             self.update_setting(tab, key, value)
                     )
+
+                    section_layout.addRow(widget)
                 
                 elif setting["type"] == "combo":
                     widget = QComboBox()
@@ -160,11 +166,11 @@ class App(QMainWindow):
                             option.replace("_", "").capitalize(),
                             option
                         )
+                    
+                    section_layout.addRow(setting["label"], widget)
                 
                 if widget == None:
                     print(setting["type"] + " not supported")
-                
-                section_layout.addRow(setting["label"], widget)
 
             self.settings_page.addTab(section, tab)
 
@@ -178,13 +184,23 @@ class App(QMainWindow):
         self.favourites_btn.clicked.connect(lambda: self.tabs.setCurrentIndex(2))
         self.settings_btn.clicked.connect(lambda: self.tabs.setCurrentIndex(3))
 
+        outer = QWidget()
+        v = QVBoxLayout(outer)
+        v.setContentsMargins(0,0,0,0)
+        v.setSpacing(0)
+
         central = QWidget()
+        central.setStyleSheet("background-color: rgba(30, 30, 30, 220);")
         h = QHBoxLayout(central)
 
         h.addWidget(self.sidebar)
         h.addWidget(self.tabs)
 
-        self.setCentralWidget(central)
+        self.title_bar = TitleBar(self)
+        v.addWidget(self.title_bar)
+        v.addWidget(central)
+
+        self.setCentralWidget(outer)
 
         #
         # SYSTEM TRAY MENU
@@ -243,6 +259,12 @@ class App(QMainWindow):
     def update_setting(self, tab, key, value):
         self.settings[tab][key] = value
         settings.save_settings(self.settings, SETTINGS_PATH)
+    
+    def toggle_maximize(self):
+        if self.isMaximized():
+            self.showNormal()
+        else:
+            self.showMaximized()
 
 
 app = QApplication(sys.argv)

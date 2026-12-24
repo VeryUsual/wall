@@ -38,36 +38,94 @@
             "type": "checkbox",
             "default": true
         },
-        {}
+        {
+            "key": "rotation_interval",
+            "label": "Interval",
+            "type": "todo",
+            "default": 30
+        },
+        {
+            "key": "rotation_mode",
+            "label": "Rotation mode",
+            "type": "combo",
+            "options": [
+                "shuffle",
+                "sequential"
+            ],
+            "default": "shuffle"
+        },
+        {
+            "key": "rotation_sequential_by",
+            "label": "Sequential By",
+            "type": "combo",
+            "options": [
+                "date_added",
+                "alphabetic_order"
+            ],
+            "default": "date_added"
+        },
+        {
+            "key": "rotation_prevent_repeats",
+            "label": "Prevent Repeats",
+            "type": "checkbox",
+            "default": true
+        },
+        {
+            "key": "rotation_source",
+            "label": "Rotation source",
+            "type": "combo",
+            "options": [
+                "all",
+                "favourites"
+            ],
+            "default": "all"
+        },
+        {
+            "key": "rotation_change_on_startup",
+            "label": "Change on startup",
+            "type": "checkbox",
+            "default": true
+        }
+    ],
+    "Display": [
+        {
+            "key": "bg_scaling",
+            "label": "Background scaling",
+            "type": "combo",
+            "options": [
+                "fill"
+            ],
+            "default": "fill"
+        },
+        {
+            "key": "bg_colour",
+            "label": "Background colour",
+            "type": "todo",
+            "default": "#000000"
+        }
+    ],
+    "Notifications": [
+        {
+            "key": "notifications_enabled",
+            "label": "Notifications enabled?",
+            "type": "checkbox",
+            "default": true
+        }
+    ],
+    "Store": [
+        {
+            "key": "auto_check_store_pack_updates",
+            "label": "Automatically check pack updates from Store?",
+            "type": "checkbox",
+            "default": true
+        }
+    ],
+    "Advanced": [
+        {
+            "key": "logging",
+            "label": "logging?",
+            "type": "checkbox",
+            "default": false
+        }
     ]
-}
-
-TODO:
-
-"rotation": {
-    "interval": 30,
-    "mode": "shuffle",
-    "sequential_by": "date_added",
-    "prevent_repeats": True,
-    "source": "all",
-    "source_collections": [],
-    "change_on_startup": True,
-    "rotation_after_manual_change": False
-},
-"display": {
-    "scaling": "fill",
-    "bg_colour": "#000000"
-},
-"notifications": {
-    "enabled": True,
-    "wallpaper_change": True,
-    "download_success": True,
-    "download_fail": True,
-    "pack_updates": True
-},
-"store": {
-    "auto_check_updates": True
-},
-"advanced": {
-    "logging": False
 }

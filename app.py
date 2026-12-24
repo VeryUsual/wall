@@ -133,19 +133,6 @@ class App(QMainWindow):
         # SETTINGS PAGE
         self.settings_page = QTabWidget()
 
-        general_settings_section = QWidget()
-        general_settings_section_layout = QVBoxLayout(general_settings_section)
-
-        general_settings_section_layout.addWidget(QCheckBox("Start on computer startup?"))
-
-        general_settings_section_layout.addStretch()
-        self.settings_page.addTab(general_settings_section, "General")
-
-        rotation_settings_section = QWidget()
-        rotation_settings_section_layout = QVBoxLayout(rotation_settings_section)
-        rotation_settings_section_layout.addWidget(QLabel("Rotation Settings"))
-        self.settings_page.addTab(rotation_settings_section, "Rotation")
-
         with open("settings_page.json") as f:
             settings_page_structure = json.load(f)
         
@@ -158,11 +145,11 @@ class App(QMainWindow):
 
                 if setting["type"] == "checkbox":
                     widget = QCheckBox(setting["label"])
-                    widget.setChecked(self.settings[setting["key"]])
+                    widget.setChecked(self.settings[tab][setting["key"]])
 
                     widget.toggled.connect(
-                        lambda value, key=setting["key"]:
-                            self.update_setting(key, value)
+                        lambda value, tab=tab, key=setting["key"]:
+                            self.update_setting(tab, key, value)
                     )
                 
                 elif setting["type"] == "combo":
@@ -170,14 +157,16 @@ class App(QMainWindow):
 
                     for option in setting["options"]:
                         widget.addItem(
-                            option["label"],
-                            option["value"]
+                            option.replace("_", "").capitalize(),
+                            option
                         )
                 
                 if widget == None:
                     print(setting["type"] + " not supported")
                 
-                section_layout.addWidget(widget)
+                section_layout.addRow(setting["label"], widget)
+
+            self.settings_page.addTab(section, tab)
 
         self.tabs.addWidget(self.store_page)
         self.tabs.addWidget(self.library_page)
@@ -253,7 +242,7 @@ class App(QMainWindow):
     
     def update_setting(self, tab, key, value):
         self.settings[tab][key] = value
-        settings.save_settings(self.settings)
+        settings.save_settings(self.settings, SETTINGS_PATH)
 
 
 app = QApplication(sys.argv)

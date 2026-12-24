@@ -35,7 +35,9 @@ def load_settings(SETTINGS_PATH: Path):
         for key, default in fields.items():
             settings[tab].setdefault(key, default)
     
-    save_settings(settings)
+    save_settings(settings, SETTINGS_PATH)
+
+    return settings
 
 def save_settings(settings, SETTINGS_PATH: Path):
     with open(SETTINGS_PATH, "w", encoding="utf-8") as f:

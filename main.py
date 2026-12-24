@@ -3,6 +3,7 @@ import os
 import sys
 from pathlib import Path
 
+import requests
 from PySide6.QtCore import QStandardPaths, Qt
 from PySide6.QtGui import QAction, QIcon, QPixmap
 from PySide6.QtWidgets import (
@@ -17,6 +18,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QMainWindow,
     QMenu,
+    QMessageBox,
     QPushButton,
     QScrollArea,
     QStackedWidget,
@@ -291,7 +293,20 @@ CONFIG_DIRECTORY = Path(
 )
 
 CONFIG_DIRECTORY.mkdir(parents=True, exist_ok=True)
-SETTINGS_PATH = CONFIG_DIRECTORY / "settings.json"
+SETTINGS_PATH = CONFIG_DIRECTORY / "settings.json.wall"
+LOCAL_STORE_CACHE_PATH = CONFIG_DIRECTORY / "local_store_cache.json.wall"
+
+if not os.path.exists(LOCAL_STORE_CACHE_PATH):
+    r = requests.get("https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/store/store.json", stream=True, timeout=15)
+    try:
+        r.raise_for_status()
+    except requests.exceptions.HTTPError as err:
+        msgbox = QMessageBox()
+        msgbox.setText("Fatal error while updating local Store cache. Cannot reach github.com. Please check your internet connectivity.\n\n" + str(err))
+        msgbox.exec()
+        sys.exit("Fatal error while updating local Store cache, cannot reach github.com.")
+    with open(LOCAL_STORE_CACHE_PATH, "wb") as f:
+        f.writelines(r.iter_content(chunk_size=8192))
 
 window = App()
 window.show()

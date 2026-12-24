@@ -25,6 +25,22 @@
                 {
                     "id": "example-image",
                     "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image2",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image3",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image4",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image5",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
                 }
             ]
         }

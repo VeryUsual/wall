@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import sys
@@ -280,6 +281,17 @@ class App(QMainWindow):
         else:
             self.showMaximized()
 
+def download_file(url, filepath):
+    r = requests.get(url, stream=True, timeout=15)
+    try:
+        r.raise_for_status()
+    except requests.exceptions.HTTPError as err:
+        msgbox = QMessageBox()
+        msgbox.setText("Fatal error while downloading necessary application resources. Cannot reach github.com. Please check your internet connectivity.\n\n" + str(err))
+        msgbox.exec()
+        sys.exit("Fatal error while downloading necessary application resources, cannot reach github.com.")
+    with open(filepath, "wb") as f:
+        f.writelines(r.iter_content(chunk_size=8192))
 
 app = QApplication(sys.argv)
 app.setOrganizationName("The Wall Developers")
@@ -297,16 +309,14 @@ SETTINGS_PATH = CONFIG_DIRECTORY / "settings.json.wall"
 LOCAL_STORE_CACHE_PATH = CONFIG_DIRECTORY / "local_store_cache.json.wall"
 
 if not os.path.exists(LOCAL_STORE_CACHE_PATH):
-    r = requests.get("https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/store/store.json", stream=True, timeout=15)
-    try:
-        r.raise_for_status()
-    except requests.exceptions.HTTPError as err:
-        msgbox = QMessageBox()
-        msgbox.setText("Fatal error while updating local Store cache. Cannot reach github.com. Please check your internet connectivity.\n\n" + str(err))
-        msgbox.exec()
-        sys.exit("Fatal error while updating local Store cache, cannot reach github.com.")
-    with open(LOCAL_STORE_CACHE_PATH, "wb") as f:
-        f.writelines(r.iter_content(chunk_size=8192))
+    download_file("https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/store/store.json", LOCAL_STORE_CACHE_PATH)
+
+with open(LOCAL_STORE_CACHE_PATH, "r", encoding="utf-8") as f:
+    local_store_cache = json.load(f)
+
+for pack in local_store_cache["packs"]:
+    print(pack["cover_img"])
+    download_file(pack["cover_img"], CONFIG_DIRECTORY / (hashlib.sha256(pack["cover_img"].encode("utf-8")).hexdigest() + Path(pack["cover_img"]).suffix))
 
 window = App()
 window.show()

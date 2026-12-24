@@ -76,13 +76,44 @@ class App(QMainWindow):
         self.tabs.setStyleSheet("background-color: rgba(30, 30, 30, 80);")
 
         # STORE PAGE
-        self.store_page = QWidget()
-        layout = QVBoxLayout(self.store_page)
+        self.store_page = QScrollArea()
+        self.store_page_content = QWidget()
+        layout = QVBoxLayout(self.store_page_content)
         layout.addWidget(QLabel("Discover"))
         lineEdit = QLineEdit()
         lineEdit.setPlaceholderText("Search wallpapers and packs...")
         layout.addWidget(lineEdit)
+        grid = QGridLayout()
+
+        with open(LOCAL_STORE_CACHE_PATH, "r", encoding="utf-8") as f:
+            local_store_cache = json.load(f)
+
+        for index, pack in enumerate(local_store_cache["packs"]):
+            row = index // 2
+            column = index % 2
+
+            listing_widget = QWidget()
+            listing_widget_layout = QVBoxLayout(listing_widget)
+
+            img_label = QLabel()
+            img_pixmap = QPixmap(
+                CONFIG_DIRECTORY / (hashlib.sha256(pack["cover_img"].encode("utf-8")).hexdigest() + Path(pack["cover_img"]).suffix)
+            ).scaledToWidth(250)
+            img_label.setPixmap(img_pixmap)
+            listing_widget_layout.addWidget(img_label)
+
+            name_label = QLabel(pack["name"])
+            listing_widget_layout.addWidget(name_label)
+
+            grid.addWidget(listing_widget, row, column)
+        
+        layout.addLayout(grid)
         layout.addStretch()
+
+        self.store_page.setWidgetResizable(True)
+        self.store_page.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOn)
+        self.store_page.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.store_page.setWidget(self.store_page_content)
 
         # LIBRARY PAGE
         self.library_page = QScrollArea()
@@ -315,7 +346,6 @@ with open(LOCAL_STORE_CACHE_PATH, "r", encoding="utf-8") as f:
     local_store_cache = json.load(f)
 
 for pack in local_store_cache["packs"]:
-    print(pack["cover_img"])
     download_file(pack["cover_img"], CONFIG_DIRECTORY / (hashlib.sha256(pack["cover_img"].encode("utf-8")).hexdigest() + Path(pack["cover_img"]).suffix))
 
 window = App()

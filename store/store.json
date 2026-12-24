@@ -43,6 +43,142 @@
                     "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
                 }
             ]
+        },
+        {
+            "id": "trees-trees-trees2",
+            "name": "Trees Trees Trees",
+            "description": "literally just lots of trees and tree images and trees and trees",
+            "short_description": "trees",
+            "author": "Example Author",
+            "categories": [ "nature" ],
+            "cover_img": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/cover.jpg",
+            "version": "1.0.0",
+            "download": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/store/example-pack.wpck",
+            "license": "CC BY-SA",
+            "wallpapers": [
+                {
+                    "id": "example-image",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image2",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image3",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image4",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image5",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                }
+            ]
+        },
+        {
+            "id": "trees-trees-trees3",
+            "name": "Trees Trees Trees",
+            "description": "literally just lots of trees and tree images and trees and trees",
+            "short_description": "trees",
+            "author": "Example Author",
+            "categories": [ "nature" ],
+            "cover_img": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/cover.jpg",
+            "version": "1.0.0",
+            "download": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/store/example-pack.wpck",
+            "license": "CC BY-SA",
+            "wallpapers": [
+                {
+                    "id": "example-image",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image2",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image3",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image4",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image5",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                }
+            ]
+        },
+        {
+            "id": "trees-trees-trees4",
+            "name": "Trees Trees Trees",
+            "description": "literally just lots of trees and tree images and trees and trees",
+            "short_description": "trees",
+            "author": "Example Author",
+            "categories": [ "nature" ],
+            "cover_img": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/cover.jpg",
+            "version": "1.0.0",
+            "download": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/store/example-pack.wpck",
+            "license": "CC BY-SA",
+            "wallpapers": [
+                {
+                    "id": "example-image",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image2",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image3",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image4",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image5",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                }
+            ]
+        },
+        {
+            "id": "trees-trees-trees5",
+            "name": "Trees Trees Trees",
+            "description": "literally just lots of trees and tree images and trees and trees",
+            "short_description": "trees",
+            "author": "Example Author",
+            "categories": [ "nature" ],
+            "cover_img": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/cover.jpg",
+            "version": "1.0.0",
+            "download": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/store/example-pack.wpck",
+            "license": "CC BY-SA",
+            "wallpapers": [
+                {
+                    "id": "example-image",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image2",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image3",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image4",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                },
+                {
+                    "id": "example-image5",
+                    "thumb_url": "https://raw.githubusercontent.com/VeryUsual/wall/refs/heads/main/packs/example-pack/wallpapers/example-image.webp"
+                }
+            ]
         }
     ]
 }
